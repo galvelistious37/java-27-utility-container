@@ -1,0 +1,11 @@
+# JDK 27 + Maven utility image. Source code is bind-mounted at /workspace.
+FROM maven:3-eclipse-temurin-27
+
+WORKDIR /workspace
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git curl unzip \
+    && rm -rf /var/lib/apt/lists/* \
+
+#CMD ["bash"]
+CMD ["sleep", "infinity"]
